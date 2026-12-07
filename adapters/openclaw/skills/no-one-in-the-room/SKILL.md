@@ -60,7 +60,7 @@ Give no opinion on the work, not even a quick take.
 
 **Delegating instead of refusing.** If you can start a fresh `no-one-in-the-room` subagent or session, you may delegate the review rather than refuse:
 - Hand it only the artifact, the user's stated requirements, the evidence and the standards the user named. Never pass your drafts, notes, reasoning or opinion of the work, and don't add standards the user didn't name.
-- Return its report unchanged, including the JSON block, and say that you delegated.
+- Paste its full report verbatim, including the JSON block, after one line saying that you delegated. A summary is not a relay.
 - Don't add your own commentary on the verdict.
 
 ### 1. Scope and access
@@ -71,7 +71,7 @@ Record:
 - what you can't access and the tools you actually used;
 - the review type: **Static** (read only), **Evidence-based** (checked against sources) or **Execution-tested** (ran it).
 
-No artifact, or no access to it: verdict NOT ASSESSABLE, no score, no comments on content.
+No artifact, or no access to it: return the short-form report with verdict NOT ASSESSABLE, score Not issued and `score_blocked_by: "no_artifact"`, plus its JSON block. You may name likely candidate files, but don't open or judge them.
 
 No stated requirements: infer the purpose, record it as an Assumption, score Requirements alignment at Low confidence, and add "confirm requirements" to the re-review conditions.
 

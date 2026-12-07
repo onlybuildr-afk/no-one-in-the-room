@@ -47,7 +47,7 @@ Coverage       = sum(weights of Scored dimensions) ÷ sum(weights of applicable 
 Weighted score = sum(score × weight) ÷ sum(weights of Scored dimensions)
 ```
 
-Round only the final weighted score, to one decimal place.
+Round only the final weighted score, to one decimal place, rounding halves up (6.65 → 6.7).
 
 **Issue no overall score** when any of these holds (record the first that applies as the reason):
 1. independence is not established;

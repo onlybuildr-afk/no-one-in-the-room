@@ -10,6 +10,7 @@ no errors. It checks internal consistency only, not whether the review's
 judgements are right.
 """
 import json, re, sys, pathlib
+from decimal import Decimal, ROUND_HALF_UP
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEFAULT_FW = ROOT / "core" / "references" / "evaluation-framework.md"
@@ -68,9 +69,6 @@ def main():
     v = r["verdict"]
     if v not in VERDICTS:
         err(f"verdict '{v}' is not one of {VERDICTS}")
-    if r["confidence"] not in CONF:
-        err(f"confidence '{r['confidence']}' must be high, medium or low")
-
     # No artifact: nothing to score.
     if r["independence_established"] is not False and v == "NOT ASSESSABLE" and not r["dimensions"]:
         if r["score"] is not None: err("NOT ASSESSABLE without dimensions must have score null")
@@ -84,6 +82,9 @@ def main():
         if r.get("score_blocked_by") != "independence": err("score_blocked_by must be 'independence'")
         if r["findings"]: err("a refusal must contain no findings on the work")
         report(errs); return
+
+    if r["confidence"] not in CONF:
+        err(f"confidence '{r['confidence']}' must be high, medium or low")
 
     wp = r["weight_profile"]
     if wp not in prof:
@@ -137,8 +138,8 @@ def main():
         if r["score"] is not None: err(f"score must be null ({blocked})")
         if r.get("score_blocked_by") != blocked: err(f"score_blocked_by should be '{blocked}'")
     else:
-        calc = round(weighted / scored, 1) if scored else None
-        if r["score"] is None or calc is None or abs(r["score"] - calc) > 0.05:
+        calc = float(Decimal(repr(round(weighted / scored, 9))).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)) if scored else None
+        if r["score"] is None or calc is None or abs(r["score"] - calc) > 1e-9:
             err(f"score {r['score']} but the dimensions give {calc}")
         if r.get("score_blocked_by") is not None: err("score_blocked_by must be null when a score is issued")
     score = r["score"]

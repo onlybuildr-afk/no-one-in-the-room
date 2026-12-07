@@ -32,6 +32,8 @@ tests/
   acceptance-tests.md            behavior tests to run against a live agent
   test-cases.json                the same tests, as data
   fixtures/ + run-fixtures.sh    validator self-tests
+  live/                          headless acceptance harness (Claude Code CLI)
+  results/                       dated acceptance results
 ```
 
 ## Install
@@ -56,5 +58,5 @@ Platform schemas change. Check each adapter's notes against your installed versi
 ## Limits
 
 - The validator checks a report's internal consistency, not whether its judgements are right.
-- The acceptance tests describe expected behavior. Nothing here proves that a given model follows them. Run them.
+- Latest live acceptance run: `tests/results/2026-12-07-acceptance.md`. On Claude Code with claude-opus-5-5, 50 of 52 tests passed and 2 partially passed. The other platforms are untested.
 - The legal lens is issue-spotting only, and its verdict is capped at PASS WITH CONDITIONS, with lawyer review as a condition.
