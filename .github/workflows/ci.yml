@@ -1,0 +1,16 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: scripts/sync-adapters.sh --check
+      - run: tests/run-fixtures.sh
+      - run: tests/test-install.sh sh
+      - run: tests/test-install.sh pip
+      - run: tests/test-install.sh npm

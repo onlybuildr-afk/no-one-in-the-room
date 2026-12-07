@@ -1,0 +1,46 @@
+# Publishes to PyPI and npm when you publish a GitHub release (tag vX.Y.Z).
+# One-time setup, done by the repo owner:
+#   PyPI: add this repo as a trusted publisher for the project "no-one-in-the-room" (no token needed).
+#   npm:  add an automation token as the repo secret NPM_TOKEN.
+name: publish
+on:
+  release:
+    types: [published]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: scripts/sync-adapters.sh --check
+      - name: Tag must match both package versions
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          grep -q "^version = \"$v\"" packages/python/pyproject.toml
+          grep -q "\"version\": \"$v\"" packages/npm/package.json
+      - run: tests/test-install.sh pip
+      - run: tests/test-install.sh npm
+  pypi:
+    needs: check
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions: { id-token: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python -m pip install build && python -m build packages/python
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with: { packages-dir: packages/python/dist }
+  npm:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20", registry-url: "https://registry.npmjs.org" }
+      - run: npm publish packages/npm --access public
+        env: { NODE_AUTH_TOKEN: "${{ secrets.NPM_TOKEN }}" }

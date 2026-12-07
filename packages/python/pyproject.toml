@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "no-one-in-the-room"
+version = "2.1.0"
+description = "Independent, evidence-led, read-only review skill and reviewer subagent for AI coding agents. One command installs it."
+readme = "README.md"
+requires-python = ">=3.8"
+keywords = ["agent-skills", "claude-code", "codex", "cursor", "gemini-cli", "code-review"]
+
+[project.urls]
+Repository = "https://github.com/onlybuildr-afk/no-one-in-the-room"
+
+[project.scripts]
+no-one-in-the-room = "no_one_in_the_room.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+no_one_in_the_room = ["data/**/*"]

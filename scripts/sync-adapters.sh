@@ -66,5 +66,25 @@ if [[ "${1:-}" == "--check" ]]; then
 else
   render_agents "$ROOT/adapters"
 fi
+# Bundles shipped inside the pip and npm packages: skill/ (SKILL.md + references/) and agents/ (rendered files).
+BUNDLES=("packages/python/src/no_one_in_the_room/data" "packages/npm/data")
+render_bundle() {  # $1 = destination
+  local d="$1" r; r="$(mktemp -d)"; render_agents "$r"
+  mkdir -p "$d/skill" "$d/agents"
+  for f in "${FILES[@]}"; do mkdir -p "$d/skill/$(dirname "$f")"; cp "$SRC/$f" "$d/skill/$f"; done
+  cp "$r/claude-code/.claude/agents/no-one-in-the-room.md" "$d/agents/claude-code.md"
+  cp "$r/cursor/.cursor/agents/no-one-in-the-room.md" "$d/agents/cursor.md"
+  cp "$r/codex/.codex/agents/no-one-in-the-room.toml" "$d/agents/codex.toml"
+  rm -rf "$r"
+}
+for b in "${BUNDLES[@]}"; do
+  if [[ "${1:-}" == "--check" ]]; then
+    tmp="$(mktemp -d)"; render_bundle "$tmp"
+    if ! diff -rq "$tmp" "$ROOT/$b" >/dev/null 2>&1; then echo "DRIFT: $b (run scripts/sync-adapters.sh)"; status=1; fi
+    rm -rf "$tmp"
+  else
+    rm -rf "$ROOT/$b"; mkdir -p "$ROOT/$b"; render_bundle "$ROOT/$b"
+  fi
+done
 [[ "${1:-}" == "--check" ]] && { [[ $status -eq 0 ]] && echo "All adapters in sync."; exit $status; }
 echo "Synced ${#TARGETS[@]} adapters."

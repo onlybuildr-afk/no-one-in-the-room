@@ -1,0 +1,10 @@
+{
+  "name": "no-one-in-the-room",
+  "version": "2.1.0",
+  "description": "Independent, evidence-led, read-only review skill and reviewer subagent for AI coding agents. One command installs it.",
+  "bin": { "no-one-in-the-room": "bin/cli.js" },
+  "files": ["bin", "data", "README.md"],
+  "engines": { "node": ">=16" },
+  "repository": { "type": "git", "url": "git+https://github.com/onlybuildr-afk/no-one-in-the-room.git" },
+  "keywords": ["agent-skills", "claude-code", "codex", "cursor", "gemini-cli", "code-review"]
+}

@@ -17,7 +17,9 @@ Version 2.1.0 · Platforms: Claude Code, Codex, Cursor, Gemini CLI, Google Antig
 ## Layout
 
 ```
-install.sh                       one-command installer
+install.sh                       one-command installer (shell)
+packages/python/                 pip / pipx / uvx package (bundles the skill)
+packages/npm/                    npm / npx package (bundles the skill)
 core/
   SKILL.md                       the skill (installable folder = SKILL.md + references/)
   AGENT.md                       subagent spec
@@ -40,27 +42,29 @@ tests/
 
 ## Install
 
-One command per project. Pick your platform: `claude-code`, `codex`, `cursor`, `gemini-cli`, `antigravity`, `openclaw` or `all`.
+Pick one. All of them install the same skill, and `--with-agent` adds the reviewer subagent. Platforms: `claude-code`, `codex`, `cursor`, `gemini-cli`, `antigravity`, `openclaw` or `all`.
 
-```bash
-# No clone needed. Needs the GitHub CLI logged in with access to this private repo.
-gh api -H "Accept: application/vnd.github.raw" repos/onlybuildr-afk/no-one-in-the-room/contents/install.sh \
-  | bash -s -- --platform claude-code --with-agent
+| Method | Command | Available |
+|---|---|---|
+| pip / pipx | `pipx install no-one-in-the-room` then `no-one-in-the-room install --platform claude-code --with-agent` | after the first PyPI release (see Releasing) |
+| uvx | `uvx no-one-in-the-room install --platform claude-code --with-agent` | after the first PyPI release |
+| npx | `npx no-one-in-the-room install --platform claude-code --with-agent` | after the first npm release |
+| pip from git | `pip install "git+https://github.com/onlybuildr-afk/no-one-in-the-room.git#subdirectory=packages/python"` | now, once the repo is public (private needs a token in the URL) |
+| curl / gh | `gh api -H "Accept: application/vnd.github.raw" repos/onlybuildr-afk/no-one-in-the-room/contents/install.sh \| bash -s -- --platform claude-code --with-agent` | now (private repo needs `gh` logged in) |
+| From a clone | `./install.sh --platform claude-code --with-agent --dir /path/to/project` | now |
 
-# From a clone
-./install.sh --platform claude-code --with-agent --dir /path/to/your/project
-```
+The pip and npm packages carry the skill inside them, so installing needs no download from GitHub and the version is pinned to the package version. All installers share the same options and safety rules:
 
 | Option | Effect |
 |---|---|
-| `--with-agent` | Also install the reviewer subagent. Claude Code, Codex and Cursor have a file for this. The others print where the adapter README explains registration. |
+| `--with-agent` | Also install the reviewer subagent. Claude Code, Codex and Cursor have a file for this. The others point to their adapter README. |
 | `--global` | Install into `~/.claude` for every project (Claude Code only). |
-| `--ref <tag>` | Install a specific branch, tag or commit instead of `main`. |
 | `--force` | Replace an install whose files differ. Without it, the installer stops. |
 | `--dry-run` | Show what would change. |
-| `--uninstall` | Remove the skill and agent. Only folders and files that are this skill's are removed. |
+| `uninstall` / `--uninstall` | Remove the skill and agent. Only folders and files that are this skill's are removed. |
+| `--ref <tag>` | `install.sh` only: install a branch, tag or commit instead of `main`. |
 
-Then give the reviewer read-only tools (see the adapter README) and run the acceptance tests if you change anything.
+Pip and npm use `install` and `uninstall` subcommands; `install.sh` uses `--uninstall`. Then give the reviewer read-only tools (see the adapter README).
 
 ## Invoke
 
@@ -75,6 +79,14 @@ Then give the reviewer read-only tools (see the adapter README) and run the acce
 ## Limits
 
 - The validator checks a report's internal consistency, not whether its judgements are right.
-- `tests/test-install.sh` checks the installer (no network needed).
+- `tests/test-install.sh [sh|pip|npm]` runs the same installer checks against the shell script, the built Python package and the packed npm tarball.
 - Latest live acceptance run: `tests/results/2026-12-07-acceptance.md`. On Claude Code with claude-opus-5-5, 50 of 52 tests passed and 2 partially passed. The other platforms are untested.
 - The legal lens is issue-spotting only, and its verdict is capped at PASS WITH CONDITIONS, with lawyer review as a condition.
+
+## Releasing
+
+1. Bump the version in `packages/python/pyproject.toml`, `packages/python/src/no_one_in_the_room/__init__.py`, `packages/npm/package.json` and `CHANGELOG.md`.
+2. Run `scripts/sync-adapters.sh`, then `scripts/sync-adapters.sh --check` and the tests.
+3. Publish a GitHub release tagged `vX.Y.Z`. `.github/workflows/publish.yml` checks that the tag matches both packages, then publishes to PyPI and npm.
+
+One-time setup for the owner: register the repo as a PyPI trusted publisher for the project `no-one-in-the-room`, and add an npm automation token as the secret `NPM_TOKEN`. Check that both names are free before the first release. Add a LICENSE before publishing, because the packages declare none.
