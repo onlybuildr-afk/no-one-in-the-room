@@ -3,7 +3,7 @@ class NoOneInTheRoom < Formula
   homepage "https://github.com/onlybuildr-afk/no-one-in-the-room"
   # url and sha256 are rewritten by .github/workflows/publish.yml on each release.
   url "https://github.com/onlybuildr-afk/no-one-in-the-room/archive/refs/tags/v2.1.0.tar.gz"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  sha256 "db41633bc7ec3ef5782a2b7ddde7346e88c794884a7174f49a148c649b4f4223"
   license "MIT"
   head "https://github.com/onlybuildr-afk/no-one-in-the-room.git", branch: "main"
 
