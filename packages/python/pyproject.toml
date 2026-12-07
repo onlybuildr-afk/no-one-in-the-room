@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "no-one-in-the-room"
-version = "2.1.0"
+version = "2.1.1"
 description = "Independent, evidence-led, read-only review skill and reviewer subagent for AI coding agents. One command installs it."
 readme = "README.md"
 requires-python = ">=3.8"

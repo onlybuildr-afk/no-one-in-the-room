@@ -2,7 +2,7 @@
 
 A review skill and subagent spec that judges work as if its producer isn't in the room. It accepts no self-assessment, claims no checks it didn't run, and refuses to review when it isn't independent of the producer.
 
-Version 2.1.0 · Platforms: Claude Code, Codex, Cursor, Gemini CLI, Google Antigravity, OpenClaw
+Version 2.1.1 · Platforms: Claude Code, Codex, Cursor, Gemini CLI, Google Antigravity, OpenClaw
 
 ## What it does
 

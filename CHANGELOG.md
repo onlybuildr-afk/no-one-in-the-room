@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.1
+First release published to PyPI, npm and Homebrew. The 2.1.0 tag on GitHub never reached a package registry, because the release workflow failed before publishing.
+- Fix the npm publish step in the release workflow, which read `packages/npm` as a GitHub repository instead of a folder.
+- Move the workflows to Node 24 versions of the GitHub actions.
+- No change to the skill, the installers or the validator.
+
 ## 2.1.0
 - `install.sh`: a one-command install per platform, or `all`. It works from a clone, or with no clone through `gh api ... | bash`.
   - Options: `--with-agent`, `--global` (Claude Code), `--ref`, `--force`, `--dry-run` and `--uninstall`.
