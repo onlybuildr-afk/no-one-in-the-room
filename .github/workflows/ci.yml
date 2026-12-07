@@ -14,3 +14,4 @@ jobs:
       - run: tests/test-install.sh sh
       - run: tests/test-install.sh pip
       - run: tests/test-install.sh npm
+      - run: ruby -c Formula/no-one-in-the-room.rb

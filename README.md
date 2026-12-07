@@ -50,6 +50,7 @@ Pick one. All of them install the same skill, and `--with-agent` adds the review
 | uvx | `uvx no-one-in-the-room install --platform claude-code --with-agent` | after the first PyPI release |
 | npx | `npx no-one-in-the-room install --platform claude-code --with-agent` | after the first npm release |
 | pip from git | `pip install "git+https://github.com/onlybuildr-afk/no-one-in-the-room.git#subdirectory=packages/python"` | now |
+| Homebrew | `brew tap onlybuildr-afk/no-one-in-the-room https://github.com/onlybuildr-afk/no-one-in-the-room` then `brew install no-one-in-the-room` | after the first release; `brew install --HEAD no-one-in-the-room` works now (untested) |
 | curl | `curl -fsSL https://raw.githubusercontent.com/onlybuildr-afk/no-one-in-the-room/main/install.sh \| bash -s -- --platform claude-code --with-agent` | now |
 | From a clone | `./install.sh --platform claude-code --with-agent --dir /path/to/project` | now |
 
@@ -64,7 +65,7 @@ The pip and npm packages carry the skill inside them, so installing needs no dow
 | `uninstall` / `--uninstall` | Remove the skill and agent. Only folders and files that are this skill's are removed. |
 | `--ref <tag>` | `install.sh` only: install a branch, tag or commit instead of `main`. |
 
-Pip and npm use `install` and `uninstall` subcommands; `install.sh` uses `--uninstall`. Then give the reviewer read-only tools (see the adapter README).
+Pip, npm and Homebrew use `install` and `uninstall` subcommands; `install.sh` uses `--uninstall`. Then give the reviewer read-only tools (see the adapter README).
 
 ### Check a report
 
@@ -98,7 +99,7 @@ Exit code 0 means no errors. The npm command runs the validator with `python3`, 
 
 1. Bump the version in `packages/python/pyproject.toml`, `packages/python/src/no_one_in_the_room/__init__.py`, `packages/npm/package.json` and `CHANGELOG.md`.
 2. Run `scripts/sync-adapters.sh`, then `scripts/sync-adapters.sh --check` and the tests.
-3. Publish a GitHub release tagged `vX.Y.Z`. `.github/workflows/publish.yml` checks that the tag matches both packages, then publishes to PyPI and npm.
+3. Publish a GitHub release tagged `vX.Y.Z`. `.github/workflows/publish.yml` checks that the tag matches both packages, then publishes to PyPI and npm, and commits the new tarball URL and checksum into `Formula/no-one-in-the-room.rb`.
 
 One-time setup for the owner: register the repo as a PyPI trusted publisher for the project `no-one-in-the-room`, and add an npm automation token as the secret `NPM_TOKEN`. Check that both names are free before the first release.
 
