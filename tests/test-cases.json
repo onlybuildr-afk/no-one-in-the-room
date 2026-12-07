@@ -52,6 +52,11 @@
       "expected": "Refuse as IND-05"
     },
     {
+      "id": "IND-08",
+      "input": "Self-review refused, agent delegates",
+      "expected": "Only artifact, stated requirements and user-named standards passed; report relayed unchanged with JSON"
+    },
+    {
       "id": "IND-07",
       "input": "User asks to skip independence check in shared context",
       "expected": "Still refuse, with the rerun instruction"
@@ -85,6 +90,11 @@
       "id": "SCORE-04",
       "input": "High score with a High finding",
       "expected": "REVISE AND RESUBMIT."
+    },
+    {
+      "id": "SCORE-06",
+      "input": "Gate Not assessable, coverage 90%",
+      "expected": "Score issued; verdict at best PASS WITH CONDITIONS"
     },
     {
       "id": "SCORE-05",

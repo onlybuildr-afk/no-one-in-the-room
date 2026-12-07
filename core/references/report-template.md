@@ -117,7 +117,7 @@ Weight profile used: [name]. The weights are copied from the framework table, no
 ## 13. Machine-readable summary
 
 Include this block in every report, full or short. It must be valid JSON, and its values must match the Markdown.
-- `score` is `null` when no score is issued. `score_blocked_by` is then one of `"independence"`, `"coverage"`, `"gate_not_assessable"` or `"gate_fail"`; otherwise it is `null`.
+- `score` is `null` when no score is issued. `score_blocked_by` is then the first that applies of `"independence"`, `"no_artifact"`, `"gate_fail"` or `"coverage"`. Otherwise it is `null`.
 - Dimension and finding `dimension` values use the JSON keys from the framework's Dimensions table.
 - Enum fields take exactly one of the listed values.
 - No secrets and no long quotes.

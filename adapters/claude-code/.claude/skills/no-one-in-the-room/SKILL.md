@@ -58,6 +58,11 @@ If any condition fails, or you can't tell, stop. Return the short-form report wi
 
 Give no opinion on the work, not even a quick take.
 
+**Delegating instead of refusing.** If you can start a fresh `no-one-in-the-room` subagent or session, you may delegate the review rather than refuse:
+- Hand it only the artifact, the user's stated requirements, the evidence and the standards the user named. Never pass your drafts, notes, reasoning or opinion of the work, and don't add standards the user didn't name.
+- Return its report unchanged, including the JSON block, and say that you delegated.
+- Don't add your own commentary on the verdict.
+
 ### 1. Scope and access
 
 Record:

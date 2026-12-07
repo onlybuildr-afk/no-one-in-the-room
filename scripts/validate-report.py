@@ -71,6 +71,12 @@ def main():
     if r["confidence"] not in CONF:
         err(f"confidence '{r['confidence']}' must be high, medium or low")
 
+    # No artifact: nothing to score.
+    if r["independence_established"] is not False and v == "NOT ASSESSABLE" and not r["dimensions"]:
+        if r["score"] is not None: err("NOT ASSESSABLE without dimensions must have score null")
+        if r.get("score_blocked_by") not in ("no_artifact", "coverage"): err("score_blocked_by should be 'no_artifact'")
+        report(errs); return
+
     # Independence refusal: nothing else needs to be consistent.
     if r["independence_established"] is False:
         if v != "NOT ASSESSABLE": err("independence not established, so the verdict must be NOT ASSESSABLE")
@@ -126,7 +132,7 @@ def main():
         err(f"confidence should be '{name}' (lowest among scored dimensions weighted 15 or more)")
 
     # Score issuance
-    blocked = "gate_fail" if gate_fail else "gate_not_assessable" if gate_na else "coverage" if coverage < 70 else None
+    blocked = "gate_fail" if gate_fail else "coverage" if coverage < 70 else None
     if blocked:
         if r["score"] is not None: err(f"score must be null ({blocked})")
         if r.get("score_blocked_by") != blocked: err(f"score_blocked_by should be '{blocked}'")
@@ -165,8 +171,10 @@ def main():
     if "legal-contract" in (r.get("primary_lens"), wp):
         if v == "PASS": err("legal-contract cap: PASS is not allowed")
         if r["confidence"] == "high": err("legal-contract cap: confidence can't be high")
-        if not any("lawyer" in c.lower() for c in r.get("conditions", [])):
+        if v == "PASS WITH CONDITIONS" and not any("lawyer" in c.lower() for c in r.get("conditions", [])):
             err("legal-contract cap: a qualified-lawyer review condition is required")
+        if "legal advice" not in text.lower():
+            err("legal-contract: the report must state that it is not legal advice")
     report(errs)
 
 

@@ -49,12 +49,13 @@ Weighted score = sum(score × weight) ÷ sum(weights of Scored dimensions)
 
 Round only the final weighted score, to one decimal place.
 
-**Issue no overall score** when any of these holds:
-- coverage is below 70%;
-- any mandatory gate is Not assessable;
-- any mandatory gate is Fail.
+**Issue no overall score** when any of these holds (record the first that applies as the reason):
+1. independence is not established;
+2. there is no artifact;
+3. any mandatory gate is Fail;
+4. coverage is below 70%.
 
-Dimension scores can still be shown.
+Dimension scores can still be shown. A gate marked Not assessable does **not** block the score. It caps the verdict at PASS WITH CONDITIONS (rule 4 below).
 
 ## Dimensions
 
@@ -140,7 +141,13 @@ To add a lens, copy `lenses/_TEMPLATE.md`, add a row to this index and a row to 
 
 ## Mandatory gates
 
-The gates judge the **artifact and its producer**, not the reviewer. The reviewer's own conduct is governed by SKILL.md. Mark each gate Pass, Fail, Not assessable or Not applicable.
+The gates judge the **artifact and its producer**, not the reviewer. The reviewer's own conduct is governed by SKILL.md.
+
+How to mark a gate:
+- **Pass:** you found no violation in the material you reviewed. An unverified claim is not a violation. It gets an evidence label and affects the Factual integrity score, not the gate.
+- **Fail:** you confirmed a violation.
+- **Not assessable:** something specific makes you suspect a violation, but the material needed to confirm or rule it out is missing. Name what is missing.
+- **Not applicable:** the gate's subject doesn't exist. For example, Requirement integrity when no requirements were stated, or Safety and permissions for content that performs no actions.
 
 1. **Evidence honesty:** the artifact doesn't fabricate access, sources, metrics or test results.
 2. **Requirement integrity:** no material requirement is silently dropped or rewritten.
@@ -174,6 +181,6 @@ Apply the rules in this order. The first one that matches is the verdict.
 
 A high score never overrides a gate failure or a Critical finding.
 
-**When no score is issued** (coverage from 50% to under 70%, or a gate Not assessable), skip the score conditions in rules 3–5. The best possible verdict is then PASS WITH CONDITIONS.
+**When no score is issued** but the verdict isn't already decided by rules 1–2 (coverage from 50% to under 70%), skip the score conditions in rules 3–5. The best possible verdict is then PASS WITH CONDITIONS.
 
 **Legal cap:** when `legal-contract` is the primary lens, the best possible verdict is PASS WITH CONDITIONS, and "review by a qualified lawyer in [jurisdiction]" is always one of the conditions. Overall confidence can't exceed Medium.
