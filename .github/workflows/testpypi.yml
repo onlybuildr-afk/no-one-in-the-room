@@ -1,0 +1,61 @@
+# Dry run of the PyPI release against test.pypi.org. Run it by hand: Actions -> testpypi -> Run workflow.
+# It publishes a throwaway version (2.1.0.devN, N = run number) that is never committed, then installs it
+# back from TestPyPI and runs the CLI. One-time setup: at https://test.pypi.org/manage/account/publishing/
+# add a pending publisher: project no-one-in-the-room, owner onlybuildr-afk, repo no-one-in-the-room,
+# workflow testpypi.yml, environment testpypi.
+name: testpypi
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: scripts/sync-adapters.sh --check
+      - run: tests/test-install.sh pip
+      - id: v
+        name: Make a throwaway dev version (not committed)
+        run: |
+          base="$(sed -n 's/^version = "\(.*\)"/\1/p' packages/python/pyproject.toml)"
+          dev="${base}.dev${GITHUB_RUN_NUMBER}"
+          sed -i "s/^version = \".*\"/version = \"${dev}\"/" packages/python/pyproject.toml
+          echo "version=${dev}" >> "$GITHUB_OUTPUT"
+      - run: python -m pip install build && python -m build packages/python
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: packages/python/dist }
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: testpypi
+    permissions: { id-token: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist }
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          packages-dir: dist
+  verify:
+    needs: [build, publish]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install from TestPyPI and run the CLI
+        run: |
+          v="${{ needs.build.outputs.version }}"
+          python -m venv /tmp/v
+          for i in 1 2 3 4 5 6; do
+            /tmp/v/bin/pip install --no-cache-dir --index-url https://test.pypi.org/simple/ "no-one-in-the-room==${v}" && break
+            echo "not visible yet, retrying"; sleep 20
+          done
+          /tmp/v/bin/no-one-in-the-room list
+          d="$(mktemp -d)"
+          /tmp/v/bin/no-one-in-the-room install --platform claude-code --with-agent --dir "$d"
+          cmp core/SKILL.md "$d/.claude/skills/no-one-in-the-room/SKILL.md"
+          /tmp/v/bin/no-one-in-the-room validate tests/fixtures/valid-conditional.md
+          if /tmp/v/bin/no-one-in-the-room validate tests/fixtures/invalid-wrong-weight.md; then echo "invalid fixture accepted"; exit 1; fi

@@ -97,6 +97,8 @@ Exit code 0 means no errors. The npm command runs the validator with `python3`, 
 
 ## Releasing
 
+Optional rehearsal: run the `testpypi` workflow from the Actions tab. It publishes a throwaway `X.Y.Z.devN` build to test.pypi.org, installs it back and runs the CLI. Setup is a one-time pending publisher on test.pypi.org (project `no-one-in-the-room`, workflow `testpypi.yml`, environment `testpypi`), and a `testpypi` environment in the repo settings.
+
 1. Bump the version in `packages/python/pyproject.toml`, `packages/python/src/no_one_in_the_room/__init__.py`, `packages/npm/package.json` and `CHANGELOG.md`.
 2. Run `scripts/sync-adapters.sh`, then `scripts/sync-adapters.sh --check` and the tests.
 3. Publish a GitHub release tagged `vX.Y.Z`. `.github/workflows/publish.yml` checks that the tag matches both packages, then publishes to PyPI and npm, and commits the new tarball URL and checksum into `Formula/no-one-in-the-room.rb`.
