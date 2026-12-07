@@ -89,4 +89,8 @@ Pip and npm use `install` and `uninstall` subcommands; `install.sh` uses `--unin
 2. Run `scripts/sync-adapters.sh`, then `scripts/sync-adapters.sh --check` and the tests.
 3. Publish a GitHub release tagged `vX.Y.Z`. `.github/workflows/publish.yml` checks that the tag matches both packages, then publishes to PyPI and npm.
 
-One-time setup for the owner: register the repo as a PyPI trusted publisher for the project `no-one-in-the-room`, and add an npm automation token as the secret `NPM_TOKEN`. Check that both names are free before the first release. Add a LICENSE before publishing, because the packages declare none.
+One-time setup for the owner: register the repo as a PyPI trusted publisher for the project `no-one-in-the-room`, and add an npm automation token as the secret `NPM_TOKEN`. Check that both names are free before the first release.
+
+## License
+
+MIT. See `LICENSE`.

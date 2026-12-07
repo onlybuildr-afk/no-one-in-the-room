@@ -4,6 +4,7 @@
 - `install.sh`: a one-command install per platform, or `all`. It works from a clone, or with no clone through `gh api ... | bash`.
   - Options: `--with-agent`, `--global` (Claude Code), `--ref`, `--force`, `--dry-run` and `--uninstall`.
   - It refuses to overwrite a changed install without `--force`, and never touches a folder that isn't this skill.
+- MIT license, declared in both packages.
 - Packages: `packages/python` (pip, pipx, uvx) and `packages/npm` (npx). Each bundles the skill and agent files, built from `core/` by `sync-adapters.sh`, with drift checks. `tests/test-install.sh` runs the same checks against all three installers. CI and a release-triggered publish workflow are included.
 - Real agent files for Claude Code, Codex and Cursor, rendered from one source (`core/agent-prompt.md`) by `sync-adapters.sh`, with drift checks. The adapter READMEs no longer embed copies of the prompt.
 
