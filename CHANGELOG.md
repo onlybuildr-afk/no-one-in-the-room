@@ -1,0 +1,24 @@
+# Changelog
+
+## 2.0.0
+
+Changes from the original 1.0.0 package.
+
+### Fixed
+- Installed skills were missing their rules: the adapters copied only `SKILL.md`. The skill is now a self-contained folder, and `scripts/sync-adapters.sh --check` catches drift.
+- "NA" (not assessable) and "N/A" (not applicable) are spelled out in full.
+- Three overlapping label vocabularies are merged into one.
+- The mandatory gates now judge only the artifact. Hard rules govern the reviewer.
+- "Do not invent requirements" no longer conflicts with applying professional standards: unstated expectations become findings labelled Inference.
+- "Normally FAIL" on a gate failure is now always FAIL.
+
+### Added
+- **Independence refusal (step 0).** No review happens if the reviewer wrote the work or can see the producer's reasoning.
+- **18 lenses** in 7 families, each with "Not for" routing and its own weight profile. The cap is three lenses per review.
+- **Ordered verdict rules** with thresholds. PASS needs a score of 8.0 or more, 85% coverage, all gates passing and only Low findings. When no score is issued, the best verdict is PASS WITH CONDITIONS.
+- **Weighted coverage**, and an overall confidence rule.
+- Dimensions backed only by Provided claims are capped at 6, and a 9 or 10 needs Verified evidence.
+- **Other skills and references** load as standards, with a precedence order. Their action steps are never executed.
+- **Legal lens caps:** at best PASS WITH CONDITIONS, confidence at most Medium, and lawyer review always a condition.
+- **Report additions:** a short form, a JSON block with fixed dimension keys, `scripts/validate-report.py`, and fixtures.
+- **Acceptance tests:** 15 became 50, kept in step with `test-cases.json`.

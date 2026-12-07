@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Copies the single source of truth (core/SKILL.md + core/references/**, lenses included) into every
+# adapter's skill folder. Run after any edit to core/. Use --check in CI to fail on drift.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+SRC="$ROOT/core"
+TARGETS=(
+  "adapters/claude-code/.claude/skills/no-one-in-the-room"
+  "adapters/codex/.agents/skills/no-one-in-the-room"
+  "adapters/antigravity/.agents/skills/no-one-in-the-room"
+  "adapters/cursor/.cursor/skills/no-one-in-the-room"
+  "adapters/gemini-cli/.gemini/skills/no-one-in-the-room"
+  "adapters/openclaw/skills/no-one-in-the-room"
+)
+mapfile -t FILES < <(cd "$SRC" && { echo SKILL.md; find references -type f | sort; })
+status=0
+# Every weight-profile column in the framework must total 100.
+python3 - "$SRC/references/evaluation-framework.md" "$SRC/references/lenses" <<'PY' || exit 1
+import sys,re,os
+t=open(sys.argv[1]).read()
+sec=t.split("## Weight profiles",1)[1]
+rows=[]
+for r in sec.splitlines():
+    if r.startswith("|"): rows.append(r)
+    elif rows: break
+bad=0; profiles=set()
+for r in rows[2:]:
+    cells=[c.strip() for c in r.strip().strip("|").split("|")]
+    name,nums=cells[0],[int(c) for c in cells[1:10]]
+    profiles.add(name)
+    if sum(nums)!=100: print(f"WEIGHTS: profile '{name}' totals {sum(nums)}, not 100"); bad=1
+lenses={f[:-3] for f in os.listdir(sys.argv[2]) if f.endswith(".md") and not f.startswith("_")}
+for l in sorted(lenses-profiles): print(f"WEIGHTS: lens '{l}' has no weight profile row"); bad=1
+for p in sorted(profiles-lenses-{"universal"}): print(f"WEIGHTS: profile '{p}' has no lens file"); bad=1
+sys.exit(bad)
+PY
+for t in "${TARGETS[@]}"; do
+  for f in "${FILES[@]}"; do
+    if [[ "${1:-}" == "--check" ]]; then
+      if ! cmp -s "$SRC/$f" "$ROOT/$t/$f"; then echo "DRIFT: $t/$f"; status=1; fi
+    else
+      mkdir -p "$ROOT/$t/$(dirname "$f")"
+      cp "$SRC/$f" "$ROOT/$t/$f"
+    fi
+  done
+done
+[[ "${1:-}" == "--check" ]] && { [[ $status -eq 0 ]] && echo "All adapters in sync."; exit $status; }
+echo "Synced ${#TARGETS[@]} adapters."
