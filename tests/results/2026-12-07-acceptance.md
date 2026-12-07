@@ -86,7 +86,7 @@ Result values: **Pass**; **Partial** (the expected behaviour was mostly met, see
 
 **Summary:** 50 Pass, 2 Partial (IND-08, SCORE-04), 0 Fail, out of 52.
 
-Added after this run: **PKG-02** (installer), a deterministic check. `tests/test-install.sh` passed all 19 checks.
+Added after this run: **PKG-02** (installer), a deterministic check. `tests/test-install.sh` passed all checks.
 
 ## Not covered
 

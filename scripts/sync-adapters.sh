@@ -72,6 +72,7 @@ render_bundle() {  # $1 = destination
   local d="$1" r; r="$(mktemp -d)"; render_agents "$r"
   mkdir -p "$d/skill" "$d/agents"
   for f in "${FILES[@]}"; do mkdir -p "$d/skill/$(dirname "$f")"; cp "$SRC/$f" "$d/skill/$f"; done
+  cp "$ROOT/scripts/validate-report.py" "$d/validate-report.py"
   cp "$r/claude-code/.claude/agents/no-one-in-the-room.md" "$d/agents/claude-code.md"
   cp "$r/cursor/.cursor/agents/no-one-in-the-room.md" "$d/agents/cursor.md"
   cp "$r/codex/.codex/agents/no-one-in-the-room.toml" "$d/agents/codex.toml"

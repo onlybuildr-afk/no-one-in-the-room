@@ -66,6 +66,17 @@ The pip and npm packages carry the skill inside them, so installing needs no dow
 
 Pip and npm use `install` and `uninstall` subcommands; `install.sh` uses `--uninstall`. Then give the reviewer read-only tools (see the adapter README).
 
+### Check a report
+
+The pip and npm packages also include the report validator. It checks a review's JSON block for internal consistency: required fields, weights against the profile, the coverage and score arithmetic, and verdict rules. It doesn't judge whether the review's conclusions are right.
+
+```bash
+no-one-in-the-room validate review.md          # or: npx no-one-in-the-room validate review.md
+cat review.md | no-one-in-the-room validate -  # read from standard input
+```
+
+Exit code 0 means no errors. The npm command runs the validator with `python3`, which must be on your PATH. In a clone, `scripts/validate-report.py` is the same file.
+
 ## Invoke
 
 > Review [artifact] with no-one-in-the-room. Requirements: [list, or "none stated"]. Evidence: [logs, links, data, or "none"]. Standards to apply: [skill or doc names, or "none"].

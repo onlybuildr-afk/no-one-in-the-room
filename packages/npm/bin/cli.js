@@ -5,6 +5,7 @@
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
+const { spawnSync } = require("child_process");
 
 const NAME = "no-one-in-the-room";
 const VERSION = require("../package.json").version;
@@ -95,12 +96,13 @@ const USAGE = `Usage: ${NAME} <install|uninstall|list> [options]
   install --platform <p>   install the skill; add --with-agent for the reviewer subagent
   uninstall --platform <p> remove what install wrote
   list                     show platforms and where files go
+  validate <report.md|->   check a review report's JSON block (needs python3 on PATH)
 
 Platforms: ${PLATFORMS.join(", ")}, all
 Options: --dir <path> (default .), --global (claude-code only), --with-agent, --force, --dry-run, --version, -h`;
 
 function parse(argv) {
-  const o = { command: null, platform: null, dir: ".", glob: false, withAgent: false, force: false, dry: false };
+  const o = { rest: [], command: null, platform: null, dir: ".", glob: false, withAgent: false, force: false, dry: false };
   const a = [...argv];
   while (a.length) {
     const t = a.shift();
@@ -112,10 +114,21 @@ function parse(argv) {
     else if (t === "--with-agent") o.withAgent = true;
     else if (t === "--force") o.force = true;
     else if (t === "--dry-run") o.dry = true;
-    else if (!o.command && !t.startsWith("-")) o.command = t;
+    else if (!o.command && !t.startsWith("-")) { o.command = t; if (t === "validate") { o.rest = a.splice(0); } }
     else throw new Fail(`unknown option: ${t}`);
   }
   return o;
+}
+
+function validate(o) {
+  if (!o.rest.length) throw new Fail("validate needs a report file, or - for standard input");
+  const script = path.join(DATA, "validate-report.py");
+  for (const py of ["python3", "python"]) {
+    const r = spawnSync(py, ["-I", script, ...o.rest], { stdio: "inherit" });
+    if (r.error && r.error.code === "ENOENT") continue;
+    process.exit(r.status === null ? 1 : r.status);
+  }
+  throw new Fail("validate needs Python 3 on PATH (the validator is a Python script)");
 }
 
 function run(o) {
@@ -123,6 +136,7 @@ function run(o) {
     for (const p of PLATFORMS) log(`${p.padEnd(12)} skill -> ${SKILL_PATH[p]}` + (AGENT[p] ? `   agent -> ${AGENT[p][0]}` : "   (agent: see adapters README)"));
     return;
   }
+  if (o.command === "validate") return validate(o);
   if (o.command !== "install" && o.command !== "uninstall") throw new Fail(`${USAGE}\n\nerror: expected install, uninstall or list`);
   if (!o.platform) throw new Fail("--platform is required");
   if (o.platform !== "all" && !PLATFORMS.includes(o.platform)) throw new Fail(`unknown platform: ${o.platform} (run list)`);

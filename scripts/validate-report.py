@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Validate a No One in the Room report's JSON block against the framework rules.
 
-Usage: python3 scripts/validate-report.py REPORT.md [--framework PATH]
+Usage: python3 scripts/validate-report.py REPORT.md|- [--framework PATH]
+       no-one-in-the-room validate REPORT.md|-        (pip or npm package)
+
+Use - to read the report from standard input.
 
 Checks the last ```json block in the report: required fields, enum values,
 weights against the framework's weight profiles, the coverage and score
@@ -12,8 +15,11 @@ judgements are right.
 import json, re, sys, pathlib
 from decimal import Decimal, ROUND_HALF_UP
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-DEFAULT_FW = ROOT / "core" / "references" / "evaluation-framework.md"
+HERE = pathlib.Path(__file__).resolve().parent
+# In the repo the framework is core/references/...; in a pip or npm package it sits in skill/references/ beside this file.
+_CANDIDATES = [HERE.parent / "core" / "references" / "evaluation-framework.md",
+               HERE / "skill" / "references" / "evaluation-framework.md"]
+DEFAULT_FW = next((c for c in _CANDIDATES if c.exists()), _CANDIDATES[0])
 KEYS = ["requirements_alignment", "factual_integrity", "technical_soundness", "completeness",
         "audience_usability", "strategic_effectiveness", "risk_compliance",
         "consistency_quality", "measurement_verification"]
@@ -46,7 +52,15 @@ def main():
     if not args:
         sys.exit(__doc__)
     fw = pathlib.Path(args[args.index("--framework") + 1]) if "--framework" in args else DEFAULT_FW
-    text = pathlib.Path(args[0]).read_text()
+    if not fw.exists():
+        sys.exit(f"ERROR: framework file not found: {fw}")
+    if args[0] == "-":
+        text = sys.stdin.read()
+    else:
+        try:
+            text = pathlib.Path(args[0]).read_text()
+        except OSError as e:
+            sys.exit(f"ERROR: can't read {args[0]}: {e.strerror}")
     blocks = re.findall(r"```json\s*\n(.*?)```", text, re.S)
     if not blocks:
         sys.exit("ERROR: no ```json block found")

@@ -6,6 +6,7 @@ It never replaces or removes a folder that isn't this skill.
 """
 import argparse
 import filecmp
+import runpy
 import shutil
 import sys
 from pathlib import Path
@@ -146,6 +147,26 @@ def run(args) -> None:
         log("Give the reviewer read-only tools. A prompt is not a sandbox.")
 
 
+def validate(args) -> int:
+    """Run the bundled validator (the same file as scripts/validate-report.py)."""
+    argv = [str(DATA / "validate-report.py"), args.report]
+    if args.framework:
+        argv += ["--framework", args.framework]
+    saved = sys.argv
+    sys.argv = argv
+    try:
+        runpy.run_path(argv[0], run_name="__main__")
+    except SystemExit as e:
+        if e.code in (None, 0):
+            return 0
+        if isinstance(e.code, str):
+            print(e.code, file=sys.stderr)
+        return e.code if isinstance(e.code, int) else 1
+    finally:
+        sys.argv = saved
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog=NAME, description="Install the No One in the Room review skill and reviewer subagent.")
     ap.add_argument("--version", action="version", version=f"{NAME} {__version__}")
@@ -162,6 +183,9 @@ def build_parser() -> argparse.ArgumentParser:
         else:
             sp.set_defaults(with_agent=False, force=False)
     sub.add_parser("list", help="list platforms and where files go")
+    vp = sub.add_parser("validate", help="check a review report's JSON block against the framework rules")
+    vp.add_argument("report", help="report file, or - for standard input")
+    vp.add_argument("--framework", help="framework file to check against (default: the bundled one)")
     return ap
 
 
@@ -172,6 +196,8 @@ def main(argv=None) -> int:
             agent = AGENT.get(p)
             log(f"{p:12} skill -> {SKILL_PATH[p]}" + (f"   agent -> {agent[0]}" if agent else "   (agent: see adapters README)"))
         return 0
+    if args.command == "validate":
+        return validate(args)
     try:
         run(args)
     except Fail as e:
