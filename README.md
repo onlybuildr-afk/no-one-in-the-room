@@ -49,8 +49,8 @@ Pick one. All of them install the same skill, and `--with-agent` adds the review
 | pip / pipx | `pipx install no-one-in-the-room` then `no-one-in-the-room install --platform claude-code --with-agent` | after the first PyPI release (see Releasing) |
 | uvx | `uvx no-one-in-the-room install --platform claude-code --with-agent` | after the first PyPI release |
 | npx | `npx no-one-in-the-room install --platform claude-code --with-agent` | after the first npm release |
-| pip from git | `pip install "git+https://github.com/onlybuildr-afk/no-one-in-the-room.git#subdirectory=packages/python"` | now, once the repo is public (private needs a token in the URL) |
-| curl / gh | `gh api -H "Accept: application/vnd.github.raw" repos/onlybuildr-afk/no-one-in-the-room/contents/install.sh \| bash -s -- --platform claude-code --with-agent` | now (private repo needs `gh` logged in) |
+| pip from git | `pip install "git+https://github.com/onlybuildr-afk/no-one-in-the-room.git#subdirectory=packages/python"` | now |
+| curl | `curl -fsSL https://raw.githubusercontent.com/onlybuildr-afk/no-one-in-the-room/main/install.sh \| bash -s -- --platform claude-code --with-agent` | now |
 | From a clone | `./install.sh --platform claude-code --with-agent --dir /path/to/project` | now |
 
 The pip and npm packages carry the skill inside them, so installing needs no download from GitHub and the version is pinned to the package version. All installers share the same options and safety rules:
