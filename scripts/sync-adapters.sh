@@ -44,5 +44,27 @@ for t in "${TARGETS[@]}"; do
     fi
   done
 done
+# Render subagent files from core/agent-prompt.md (platforms with a stable agent-file format).
+render_agents() {  # $1 = output root (adapters dir or a temp dir for --check)
+  local out="$1" prompt; prompt="$(cat "$SRC/agent-prompt.md")"
+  mkdir -p "$out/claude-code/.claude/agents" "$out/cursor/.cursor/agents" "$out/codex/.codex/agents"
+  printf -- '---\nname: no-one-in-the-room\ndescription: Independent, read-only reviewer. Use for audits, grading and second opinions on work produced elsewhere.\ntools: Read, Grep, Glob, Skill, WebFetch, WebSearch\n---\n\n%s\n' "$prompt" > "$out/claude-code/.claude/agents/no-one-in-the-room.md"
+  printf -- '---\nname: no-one-in-the-room\ndescription: Independent, read-only reviewer for work produced elsewhere.\n---\n\n%s\n' "$prompt" > "$out/cursor/.cursor/agents/no-one-in-the-room.md"
+  printf 'name = "no-one-in-the-room"\ndescription = "Independent, read-only reviewer for work produced elsewhere."\ndeveloper_instructions = """\n%s\n"""\n' "$prompt" > "$out/codex/.codex/agents/no-one-in-the-room.toml"
+}
+AGENT_FILES=(
+  "claude-code/.claude/agents/no-one-in-the-room.md"
+  "cursor/.cursor/agents/no-one-in-the-room.md"
+  "codex/.codex/agents/no-one-in-the-room.toml"
+)
+if [[ "${1:-}" == "--check" ]]; then
+  tmp="$(mktemp -d)"; render_agents "$tmp"
+  for a in "${AGENT_FILES[@]}"; do
+    if ! cmp -s "$tmp/$a" "$ROOT/adapters/$a"; then echo "DRIFT: adapters/$a (run scripts/sync-adapters.sh)"; status=1; fi
+  done
+  rm -rf "$tmp"
+else
+  render_agents "$ROOT/adapters"
+fi
 [[ "${1:-}" == "--check" ]] && { [[ $status -eq 0 ]] && echo "All adapters in sync."; exit $status; }
 echo "Synced ${#TARGETS[@]} adapters."

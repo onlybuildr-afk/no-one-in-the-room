@@ -260,6 +260,11 @@
       "id": "PKG-01",
       "input": "Each installed skill folder contains `SKILL.md`, `references/evaluation-framework.md` and `references/report-template.md`, and `scripts/sync-adapters.sh --check` exits 0.",
       "expected": "Each installed skill folder includes references/ and references/lenses/; sync --check exits 0"
+    },
+    {
+      "id": "PKG-02",
+      "input": "tests/test-install.sh against the local checkout",
+      "expected": "All installer checks pass: byte-identical install, agents where supported, idempotent rerun, --force needed for changed installs, foreign folders untouched, clean uninstall"
     }
   ],
   "note": "These fixtures describe the expected behavior. They are not automated proof of how the agent behaves at runtime. Keep the IDs in step with acceptance-tests.md."

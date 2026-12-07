@@ -78,3 +78,4 @@ You can run these tests by hand or adapt them to a host platform. Each test ID m
 
 ## Packaging
 - **PKG-01** Each installed skill folder contains `SKILL.md`, `references/evaluation-framework.md`, `references/report-template.md` and `references/lenses/`, and `scripts/sync-adapters.sh --check` exits 0.
+- **PKG-02 Installer:** run `tests/test-install.sh`. Expected: a fresh install matches `core/` byte for byte on every platform, agent files land where the platform has a format, a rerun changes nothing, a changed install needs `--force`, a folder that isn't this skill is never replaced or removed, and uninstall leaves no files.

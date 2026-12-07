@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0
+- `install.sh`: a one-command install per platform, or `all`. It works from a clone, or with no clone through `gh api ... | bash`.
+  - Options: `--with-agent`, `--global` (Claude Code), `--ref`, `--force`, `--dry-run` and `--uninstall`.
+  - It refuses to overwrite a changed install without `--force`, and never touches a folder that isn't this skill.
+- Real agent files for Claude Code, Codex and Cursor, rendered from one source (`core/agent-prompt.md`) by `sync-adapters.sh`, with drift checks. The adapter READMEs no longer embed copies of the prompt.
+
 ## 2.0.0
 
 Changes from the original 1.0.0 package.
