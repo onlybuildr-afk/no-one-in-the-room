@@ -1,7 +1,7 @@
 # Lens: Email marketing
 
-Use this lens when the artifact is a newsletter, a campaign email, a drip or automation sequence, or a cold-outreach sequence.
-Not for: transactional system emails inside an app (use `software` or `ux-ui-design`).
+Use this lens when the artifact is a newsletter, a campaign email, or a drip or automation sequence sent to a list.
+Not for: one to one sales emails, cold-outreach sequences from a rep, and call scripts (use `sales-outreach`); transactional system emails inside an app (use `software` or `ux-ui-design`).
 
 Weight profile: the `email-marketing` row in `evaluation-framework.md`, used when this is the primary lens.
 

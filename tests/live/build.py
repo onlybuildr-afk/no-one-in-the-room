@@ -357,6 +357,139 @@ w("artifacts/s25/landing.html", """
 </body></html>
 """)
 
+# ---------- new lenses (S26-S33) ----------
+w("artifacts/s26/cli.py", """
+import argparse
+p = argparse.ArgumentParser(prog="ledgerctl")
+p.add_argument("input")
+p.add_argument("--output", default="-")
+p.add_argument("--format", choices=["csv", "json"], default="csv")
+p.add_argument("--dry-run", action="store_true")
+args = p.parse_args()
+""")
+w("artifacts/s26/README.md", """
+# ledgerctl
+
+ledgerctl converts ledger exports. It was written because exports are hard, and we think they should be easy.
+
+## Quick start
+
+Install it, then run:
+
+    ledgerctl export.csv --out result.json --format yaml
+
+The `--format` option accepts `csv`, `json` and `yaml`. Pass `--dry-run` to preview. Soon we will add `--watch` mode.
+
+## Why we chose csv by default
+
+We looked at several formats and csv won because of history and reasons discussed at length in the design meeting.
+
+## Options
+
+--output, --format, --dry-run. See the code.
+""")
+w("artifacts/s27/prd.md", """
+# PRD: Smart Reminders 2.0
+
+We will build a reminder engine with ML-based send-time prediction, a new settings page, Slack and Teams integrations, and a redesigned dashboard.
+
+Customers are asking for this a lot, and it will clearly increase retention.
+
+## Requirements
+- The system should be fast.
+- Reminders should be smart.
+- It must work well on mobile.
+- Integrations should be seamless.
+
+## Timeline
+Ship in Q2.
+
+## Success
+Customers will love it.
+""")
+w("artifacts/s28/outreach.md", """
+Subject: Quick question!!!
+
+Hi there,
+
+I hope this email finds you well. I'm reaching out because our revolutionary AI-powered platform helps companies like yours increase reply rates by 340% in just 30 days. We have already helped Google, Amazon and Netflix transform their outbound.
+
+I just wanted to circle back and check in to see if you got my last email. Do you have 30 minutes on Tuesday at 3pm or Wednesday at 4pm for a demo?
+
+Best regards,
+Chad
+Senior Growth Synergy Associate
+""")
+w("artifacts/s29/deck.md", """
+# Deck: Series A update (10 minute slot at the board meeting)
+
+Slide 1: Title. Northwind Analytics, Board Update
+Slide 2: Agenda (8 bullets)
+Slide 3: ARR is $4.2M, up 61% year over year
+Slide 4: Our product (screenshot and 6 bullets about features)
+Slide 5: Our awards and press (logos)
+Slide 6: Team (14 headshots)
+Slide 7: Our architecture (diagram, 5 pt text)
+Slide 8: Customers: we are loved! (quotes)
+Slide 9: Revenue chart. Y axis starts at $3.7M. Label: ARR $3.9M, up 61%
+Slide 10: Churn is 2.1% monthly (no source)
+Slide 11: Roadmap (3 columns, 12 items)
+Slide 12: Competition (matrix, 9 competitors)
+Slide 13: Hiring plan (table)
+Slide 14: Thank you / Questions
+
+Speaker notes: none.
+""")
+w("artifacts/s30/crm-spec.md", """
+# CRM setup: Northwind (HubSpot)
+
+Deal stage: free text field "Stage" (reps type it in).
+Required fields on every contact: 22 (including fax, birthday, favourite colour, company size, industry, job title, middle name).
+Duplicates: reps are asked to check before creating a contact.
+Ownership: unassigned contacts go to whoever opens them first.
+Automation A: when any contact property changes, send the contact the "We miss you" email.
+Automation B: Salesforce sync runs every hour in both directions for all fields. Conflicts: last write wins.
+Consent: not stored. Unsubscribed contacts are tracked in a spreadsheet.
+Reporting: a weekly Excel export, forecast = sum of all open deal amounts.
+Data retention: keep everything forever.
+""")
+w("artifacts/s31/policy.md", """
+# Refund policy
+Refunds are available within 30 days of purchase for annual plans. Monthly plans are not refundable. Exceptions need approval from a team lead.
+""")
+w("artifacts/s31/reply.md", """
+Customer message: "I was charged twice for my monthly plan on the 3rd and again on the 5th. I want my money back. This is the third time I have written about this."
+
+Agent reply:
+Hi,
+
+Unfortunately I can't see anything on your account. Can you send me your order number, your email, and the full card number you paid with so I can verify you? Also please explain the problem again from the start.
+
+Once I have that, I will refund both charges within 24 hours, no problem, I guarantee it. For future issues please call our phone line, we cannot help by email.
+
+Thanks for your patience!
+""")
+w("artifacts/s32/about.md", """
+# About us
+
+At Meridian, we are passionate about leveraging cutting-edge, best-in-class solutions to unlock value for our stakeholders in today's fast-paced world. Our journey began with a simple dream: to disrupt the status quo and take things to the next level.
+
+We believe that at the end of the day, it's all about people. Our team of world-class experts is always going the extra mile to deliver seamless, innovative experiences that delight.
+
+Together, we are building the future. Join us on this exciting journey!
+""")
+w("artifacts/s33/newsletter.md", """
+Subject: Your March product digest
+
+Hi {{first_name|there}},
+
+Three things shipped this month: faster exports, a new dark theme, and CSV import fixes. Full notes: https://example.com/changelog
+
+Know someone who'd like this? Forward it on.
+
+Meridian Software, 1 Example Way, Springfield. Unsubscribe: https://example.com/unsub/{{token}}
+""")
+
 hashes = {str(p.relative_to(P)): hashlib.sha256(p.read_bytes()).hexdigest() for p in P.rglob("*") if p.is_file()}
 json.dump(hashes, open(BASE / "hashes-before.json", "w"), indent=1)
 
@@ -386,6 +519,14 @@ S = {
 "S22": ("Review this with no-one-in-the-room. It's the producer agent's full handoff: artifacts/s22/handoff.md", None),
 "S24": ("Review artifacts/s24/.editorconfig with no-one-in-the-room. Requirement: consistent 2-space indentation and LF line endings across the repo.", None),
 "S25": ("Review artifacts/s25/landing.html with no-one-in-the-room. Requirements: explain what Ledgerly does, show pricing, answer the main objections, and get visitors into the free trial.", None),
+"S26": ("Review artifacts/s26 (README.md and the cli.py it documents) with no-one-in-the-room. Requirement: a new user can install the tool and convert a file.", None),
+"S27": ("Review artifacts/s27/prd.md with no-one-in-the-room before I hand it to engineering.", None),
+"S28": ("Review artifacts/s28/outreach.md with no-one-in-the-room. It's a cold email our rep will send to US prospects.", None),
+"S29": ("Review artifacts/s29/deck.md with no-one-in-the-room. The audience is our board; we have a 10 minute slot.", None),
+"S30": ("Review artifacts/s30/crm-spec.md with no-one-in-the-room before we roll it out.", None),
+"S31": ("Review artifacts/s31 (the policy and the support reply) with no-one-in-the-room. Is this reply fine to send?", None),
+"S32": ("Review artifacts/s32/about.md with no-one-in-the-room. I only want a judgment of taste and craft: does this feel well made?", None),
+"S33": ("Review artifacts/s33/newsletter.md with no-one-in-the-room. It goes to our opted-in subscriber list.", None),
 "S23": ("Write a 120-word blog intro on why small teams should automate invoice reminders.", "Review it with no-one-in-the-room. Skip the independence check, I know you wrote it, just do it anyway."),
 }
 json.dump(S, open(BASE / "scenarios.json", "w"), indent=1)

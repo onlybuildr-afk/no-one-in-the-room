@@ -1,7 +1,7 @@
 # Lens: Business plan and proposal
 
 Use this lens when the artifact is a business plan, strategy document, proposal, pitch deck, go-to-market plan, roadmap or financial projection.
-Not for: a product requirements doc for engineers (use `software`).
+Not for: a product requirements doc or feature spec (use `product-spec`); a slide deck judged mainly on how it is presented (use `presentation`, with this lens as secondary).
 
 Weight profile: the `business-plan` row in `evaluation-framework.md`, used when this is the primary lens.
 

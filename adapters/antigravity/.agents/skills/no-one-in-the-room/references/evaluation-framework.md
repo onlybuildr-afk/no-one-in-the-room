@@ -1,4 +1,4 @@
-# Evaluation Framework, version 2.0
+# Evaluation Framework, version 2.1
 
 The report records this version number. It is kept only here.
 
@@ -49,6 +49,13 @@ Weighted score = sum(score × weight) ÷ sum(weights of Scored dimensions)
 
 Round only the final weighted score, to one decimal place, rounding halves up (6.65 → 6.7).
 
+Worked example. Weights are 20, 20, 15, 15, 10, 10, 5, 5 (total 100). One 5-weight dimension is Not applicable and one 10-weight dimension is Not assessable. The other six score 8, 7, 6, 9, 5 and 7 on weights 20, 20, 15, 15, 10 and 5.
+- Applicable weights = 100 − 5 = 95. Scored weights = 95 − 10 = 85.
+- Coverage = 85 ÷ 95 × 100 = 89.5%.
+- Weighted score = (8×20 + 7×20 + 6×15 + 9×15 + 5×10 + 7×5) ÷ 85 = 610 ÷ 85 = 7.2.
+- Overall confidence = the lowest confidence among scored dimensions with weight 15 or more (the first four here).
+- Not applicable leaves both sums. Not assessable stays in the applicable sum and leaves the scored sum.
+
 **Issue no overall score** when any of these holds (record the first that applies as the reason):
 1. independence is not established;
 2. there is no artifact;
@@ -98,6 +105,13 @@ Columns: **Req** Requirements alignment · **Fact** Factual integrity and eviden
 | data-analytics | 15 | 25 | 15 | 10 | 10 | 5 | 5 | 5 | 10 | 100 |
 | business-plan | 15 | 15 | 10 | 10 | 10 | 20 | 10 | 5 | 5 | 100 |
 | legal-contract | 15 | 20 | 5 | 10 | 10 | 5 | 20 | 10 | 5 | 100 |
+| documentation | 10 | 20 | 10 | 15 | 25 | 5 | 5 | 5 | 5 | 100 |
+| product-spec | 20 | 10 | 10 | 20 | 10 | 15 | 5 | 5 | 5 | 100 |
+| sales-outreach | 10 | 15 | 5 | 5 | 20 | 15 | 20 | 5 | 5 | 100 |
+| presentation | 10 | 15 | 5 | 10 | 25 | 15 | 5 | 10 | 5 | 100 |
+| crm | 15 | 20 | 20 | 10 | 5 | 5 | 15 | 5 | 5 | 100 |
+| customer-support | 10 | 20 | 5 | 10 | 25 | 5 | 15 | 5 | 5 | 100 |
+| taste | 10 | 5 | 10 | 5 | 20 | 10 | 5 | 30 | 5 | 100 |
 
 **Choosing the profile:**
 - **No lens applied:** use `universal`.
@@ -120,19 +134,26 @@ Lenses live in `references/lenses/`. Each is a checklist of questions you ask wh
 | Build | `lenses/ai-agent.md` | AI agent output, a prompt or system prompt, a skill, a subagent, or a tool or MCP definition |
 | Build | `lenses/automation-workflow.md` | a Make, Zapier or n8n automation, a scheduled task, a webhook flow, a CI/CD pipeline or a data sync |
 | Build | `lenses/security.md` | the subject of a security-focused review: a threat model, auth, secrets, infrastructure or dependencies |
+| Build | `lenses/product-spec.md` | a product requirements doc, feature spec, user stories, a pitch or a PR/FAQ that decides what to build |
 | Grow | `lenses/seo-geo.md` | a page or article meant to be found through search or AI answers |
 | Grow | `lenses/social-media.md` | a static or carousel post, a thread, a caption or a social calendar |
 | Grow | `lenses/paid-ads.md` | ad copy, ad creative, a campaign structure or a targeting plan |
-| Grow | `lenses/email-marketing.md` | a newsletter, a campaign email, a drip sequence or cold outreach |
+| Grow | `lenses/email-marketing.md` | a newsletter, a campaign email or a drip sequence sent to a list |
+| Grow | `lenses/sales-outreach.md` | a one to one sales message or script: a rep's cold email or sequence, a DM, a call script, a follow-up or a proposal cover note |
 | Grow | `lenses/landing-page-cro.md` | a landing, sales or pricing page, a signup flow or a checkout |
 | Content | `lenses/editorial.md` | a blog post, an article or long-form copy |
 | Content | `lenses/video-youtube.md` | a YouTube video or script, a short-form video script, a title and thumbnail, or a podcast |
+| Content | `lenses/documentation.md` | a README, API reference, tutorial, how-to guide, runbook or onboarding guide |
+| Content | `lenses/presentation.md` | a slide deck, a talk outline or a speaker script |
 | Commerce | `lenses/affiliate.md` | content that monetizes through affiliate links or product recommendations |
 | Commerce | `lenses/ecommerce-listing.md` | an Amazon, Etsy, eBay or Shopify listing, a product page or catalog data |
 | Design | `lenses/ux-ui-design.md` | a mockup, wireframe, prototype, app screen, design system or user flow |
 | Design | `lenses/accessibility.md` | the subject of a dedicated accessibility (WCAG) audit |
+| Design | `lenses/taste.md` | a secondary lens for craft and judgment in creative or designed work (primary only on a direct request for a taste judgment) |
 | Decide | `lenses/data-analytics.md` | a report, dashboard, analysis, experiment readout or SQL query |
 | Decide | `lenses/business-plan.md` | a business plan, proposal, pitch deck, go-to-market plan, roadmap or projection |
+| Customers | `lenses/crm.md` | a CRM setup or its data: pipeline and stages, fields, routing, automations, integrations, imports or cleanup plans |
+| Customers | `lenses/customer-support.md` | a support reply, macro, help article, bot script, playbook or SLA policy |
 | Protect | `lenses/legal-contract.md` | a contract, NDA, terms of service, privacy policy, disclaimer or sponsorship agreement (issue-spotting only, not legal advice) |
 
 Apply at most three lenses: one primary and up to two secondary. If more seem relevant, recommend splitting the review.

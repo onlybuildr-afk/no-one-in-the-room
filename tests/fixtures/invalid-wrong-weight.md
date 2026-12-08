@@ -7,7 +7,7 @@ Expected: ERROR. The technical_soundness weight doesn't match the software profi
   "schema": "no-one-in-the-room/report@1",
   "review_id": "NOITR-20261207-csv-import",
   "date": "2026-12-07",
-  "framework_version": "2.0",
+  "framework_version": "2.1",
   "artifact": "csv_import.py @ a1b2c3",
   "review_type": "static",
   "context_isolation": "separate",

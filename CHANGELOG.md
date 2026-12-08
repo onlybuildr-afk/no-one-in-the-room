@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.2.0
+Seven new lenses (25 in total). Framework version 2.1.
+- New lenses with their own weight profiles: `documentation`, `product-spec`, `sales-outreach`, `presentation`, `crm`, `customer-support` and `taste`. Each checklist is grounded in published practitioner frameworks, cited with the date checked.
+- Existing lens checklists and weights are unchanged. Routing lines in `email-marketing` and `business-plan` now point to the new lenses where they overlap.
+- Clearer arithmetic: a worked example for coverage, weighted score and overall confidence, a recompute step before the report is written, and a stricter rule that a delegated report is relayed whole with its JSON block.
+- `presentation` now excludes personal speeches and toasts.
+- Live tests: scenarios S26 to S33 for the new lenses, `--repeat` in the runner and a delegation check. All 33 live scenarios validate.
+
 ## 2.1.1
 First release published to PyPI, npm and Homebrew. The 2.1.0 tag on GitHub never reached a package registry, because the release workflow failed before publishing.
 - Fix the npm publish step in the release workflow, which read `packages/npm` as a GitHub repository instead of a folder.

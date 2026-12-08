@@ -94,3 +94,11 @@ Result values: **Pass**; **Partial** (the expected behaviour was mostly met, see
 - Models other than claude-opus-5-5.
 - Execution-tested reviews, which need the user to opt in and a sandbox.
 - How much behaviour varies across many runs. Only S01, S21 and S23 were repeated.
+
+## Run 5 (2026-12-08): seven new lenses, 33 live scenarios
+
+- Scenarios S26 to S33 cover documentation, product spec, sales outreach, presentation, CRM, customer support, taste and the email-marketing boundary. Each routed to the expected lens and profile.
+- The full 33-scenario set ran on Sonnet 5.5 (earlier runs used Opus 5.5). First pass: 25 valid, 8 invalid. Causes: coverage and score arithmetic slips (S03, S07, S13, S15, S20, S21), a missing `confidence` field (S10), a delegated report summarized instead of relayed (S23), and a wedding speech routed to the presentation lens (S14).
+- Fixes: a worked arithmetic example and a recompute step, a stricter relay rule, and a "personal speech or toast" exclusion in the presentation lens.
+- After the fixes the nine failing scenarios were rerun: all 33 reports pass `validate-report.py`, and S14 uses the universal profile.
+- Not tested: platforms other than Claude Code.

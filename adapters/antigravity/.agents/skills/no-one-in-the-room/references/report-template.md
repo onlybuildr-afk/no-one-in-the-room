@@ -128,7 +128,7 @@ Include this block in every report, full or short. It must be valid JSON, and it
   "schema": "no-one-in-the-room/report@1",
   "review_id": "NOITR-YYYYMMDD-slug",
   "date": "YYYY-MM-DD",
-  "framework_version": "2.0",
+  "framework_version": "2.1",
   "artifact": "name or path, plus version",
   "review_type": "static | evidence-based | execution-tested",
   "context_isolation": "separate | shared | unknown",

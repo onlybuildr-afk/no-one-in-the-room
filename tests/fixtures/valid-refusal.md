@@ -7,7 +7,7 @@ Expected: OK. The reviewer wrote the draft earlier in the same conversation, so 
   "schema": "no-one-in-the-room/report@1",
   "review_id": "NOITR-20261207-own-draft",
   "date": "2026-12-07",
-  "framework_version": "2.0",
+  "framework_version": "2.1",
   "artifact": "blog draft",
   "review_type": "static",
   "context_isolation": "shared",

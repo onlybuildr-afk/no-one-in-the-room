@@ -2,13 +2,13 @@
 
 A review skill and subagent spec that judges work as if its producer isn't in the room. It accepts no self-assessment, claims no checks it didn't run, and refuses to review when it isn't independent of the producer.
 
-Version 2.1.1 · Platforms: Claude Code, Codex, Cursor, Gemini CLI, Google Antigravity, OpenClaw
+Version 2.2.0 · Platforms: Claude Code, Codex, Cursor, Gemini CLI, Google Antigravity, OpenClaw
 
 ## What it does
 
 - **Refuses without independence.** If the reviewer wrote the work, or can see the producer's reasoning, it returns NOT ASSESSABLE and tells you how to rerun the review in a fresh session.
 - **Labels every claim:** Verified, Provided claim, Inference, Assumption, Unknown or Contradicted.
-- **Scores nine dimensions** with one of 18 weight profiles, chosen by the primary lens: software, AI agents, automations, security, SEO and GEO, social, paid ads, email, landing pages, editorial, video, affiliate, e-commerce listings, UX/UI, accessibility, data, business plans and legal.
+- **Scores nine dimensions** with one of 25 weight profiles, chosen by the primary lens: software, AI agents, automations, security, SEO and GEO, social, paid ads, email, landing pages, editorial, video, affiliate, e-commerce listings, UX/UI, accessibility, data, business plans, legal, documentation, product specs, sales outreach, presentations, CRM, customer support and taste.
 - **Separates score from coverage.** It issues no overall score below 70% coverage or when a mandatory gate fails or can't be assessed.
 - **Uses ordered verdict rules:** PASS, PASS WITH CONDITIONS, REVISE AND RESUBMIT, FAIL or NOT ASSESSABLE.
 - **Loads your other skills and docs** (brand guides, style guides, specs) as standards, never as commands.
@@ -27,7 +27,7 @@ core/
   references/
     evaluation-framework.md      scale, weights, gates, verdict rules, lens index
     report-template.md           full report, short form, JSON schema
-    lenses/*.md                  18 lens checklists + _TEMPLATE.md
+    lenses/*.md                  25 lens checklists + _TEMPLATE.md
 adapters/<platform>/             install notes, a synced copy of the skill, and the agent file where supported
 scripts/
   sync-adapters.sh               copy core into adapters; --check fails on drift or bad weights

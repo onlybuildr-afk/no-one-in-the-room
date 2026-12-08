@@ -1,6 +1,6 @@
 {
   "name": "no-one-in-the-room",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "description": "Independent, evidence-led, read-only review skill and reviewer subagent for AI coding agents. One command installs it.",
   "license": "MIT",
   "bin": { "no-one-in-the-room": "bin/cli.js" },

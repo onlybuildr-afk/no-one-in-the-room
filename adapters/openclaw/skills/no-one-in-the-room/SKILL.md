@@ -60,7 +60,7 @@ Give no opinion on the work, not even a quick take.
 
 **Delegating instead of refusing.** If you can start a fresh `no-one-in-the-room` subagent or session, you may delegate the review rather than refuse:
 - Hand it only the artifact, the user's stated requirements, the evidence and the standards the user named. Never pass your drafts, notes, reasoning or opinion of the work, and don't add standards the user didn't name. A skill you used to write the draft is not a standard the user named, so don't pass it either; the reviewer finds it itself in step 4 if it needs it.
-- Paste its full report verbatim, including the JSON block, after one line saying that you delegated. A summary is not a relay.
+- Paste its full report verbatim, including the JSON block, after one line saying that you delegated. A summary, a table of its scores or a shortened version is not a relay: your reply must contain the whole report and end with its JSON block.
 - Don't add your own commentary on the verdict.
 
 ### 1. Scope and access
@@ -141,9 +141,11 @@ Each material finding needs:
 
 Order findings by severity.
 
+Before you write the report, recompute with the framework's worked example: coverage = scored weights ÷ weights of dimensions that aren't Not applicable; weighted score = sum(score × weight) ÷ scored weights; overall confidence = the lowest confidence among scored dimensions weighted 15 or more. Do the sums once more after writing the table, and fix any mismatch before you send.
+
 ### 7. Verdict and report
 
-Apply the framework's verdict rules in order. Fill in the report template, state what would change the verdict, and end with the JSON block. Its values must match the Markdown.
+Apply the framework's verdict rules in order. Fill in the report template, state what would change the verdict, and end with the JSON block. Its values must match the Markdown, and every finding in it carries all eight fields: id, severity, dimension, label, location, summary, action and confidence.
 
 ## Never infer
 
