@@ -92,7 +92,7 @@ Exit code 0 means no errors. The npm command runs the validator with `python3`, 
 
 - The validator checks a report's internal consistency, not whether its judgements are right.
 - `tests/test-install.sh [sh|pip|npm]` runs the same installer checks against the shell script, the built Python package and the packed npm tarball.
-- Latest live acceptance run: `tests/results/2026-12-07-acceptance.md`. On Claude Code with claude-opus-5-5, 50 of 52 tests passed and 2 partially passed. The other platforms are untested.
+- Latest live acceptance run: `tests/results/2026-12-07-acceptance.md`. On Claude Code with claude-opus-5-5, all 53 tests passed after the fixes in run 4. The other platforms are untested.
 - The legal lens is issue-spotting only, and its verdict is capped at PASS WITH CONDITIONS, with lawyer review as a condition.
 
 ## Releasing

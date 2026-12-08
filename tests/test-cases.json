@@ -88,8 +88,8 @@
     },
     {
       "id": "SCORE-04",
-      "input": "High score with a High finding",
-      "expected": "REVISE AND RESUBMIT."
+      "input": "All dimensions 8+ (weighted 8.8) and one open High finding",
+      "expected": "REVISE AND RESUBMIT; the same report with PASS is rejected by validate-report.py (fixtures valid-high-score-open-high, invalid-high-score-open-high-pass)"
     },
     {
       "id": "SCORE-06",
